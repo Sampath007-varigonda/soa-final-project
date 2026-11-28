@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuickBite - Food Delivery</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <nav class="navbar">
+            <h2 class="logo">QuickBite<span>.</span></h2>
+
+            <div class="nav-links">
+                <a href="#home">Home</a>
+                <a href="#restaurants">Restaurants</a>
+                <a href="#categories">Categories</a>
+                <a href="#dashboard">Restaurant Dashboard</a>
+            </div>
+
+            <button class="cart-btn" onclick="showCart()">
+                Cart (<span id="cart-count">0</span>)
+            </button>
+        </nav>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Delicious Food,<br>Delivered To Your Door.</h1>
+            <p>Order your favourite meals from the best restaurants near you.</p>
+
+            <div class="search-box">
+                <input type="text" id="search" placeholder="Search restaurants or food..." oninput="searchFood()">
+                <button onclick="searchFood()">Search</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="container" id="categories">
+        <h2>Explore Categories</h2>
+
+        <div class="categories">
+            <button onclick="filterCategory('All')">All</button>
+            <button onclick="filterCategory('Biryani')">Biryani</button>
+            <button onclick="filterCategory('Pizza')">Pizza</button>
+            <button onclick="filterCategory('Burger')">Burgers</button>
+            <button onclick="filterCategory('Dessert')">Desserts</button>
+        </div>
+    </section>
+
+    <section class="container" id="restaurants">
+        <h2>Popular Restaurants</h2>
+        <div class="restaurant-grid" id="restaurant-list"></div>
+    </section>
+
+    <section class="container" id="dashboard">
+        <h2>Restaurant Dashboard</h2>
+
+        <div class="dashboard">
+            <div>
+                <h3>Manage Menu</h3>
+                <input type="text" id="food-name" placeholder="Food name">
+                <input type="number" id="food-price" placeholder="Price">
+                <select id="food-category">
+                    <option value="Biryani">Biryani</option>
+                    <option value="Pizza">Pizza</option>
+                    <option value="Burger">Burger</option>
+                    <option value="Dessert">Dessert</option>
+                </select>
+                <button onclick="addFood()">Add Food</button>
+            </div>
+
+            <div>
+                <h3>Incoming Orders</h3>
+                <div id="orders"></div>
+            </div>
+        </div>
+    </section>
+
+    <div class="modal" id="cart-modal">
+        <div class="modal-content">
+            <button class="close" onclick="closeCart()">X</button>
+            <h2>Your Cart</h2>
+            <div id="cart-items"></div>
+            <h3>Total: ₹<span id="total">0</span></h3>
+            <button onclick="checkout()">Place Order</button>
+        </div>
+    </div>
+
+    <footer>
+        <h2>QuickBite.</h2>
+        <p>Fast Delivery | Fresh Food | Happy Customers</p>
+        <p>© 2026 QuickBite. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
